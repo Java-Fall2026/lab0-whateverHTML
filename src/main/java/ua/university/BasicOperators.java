@@ -1,5 +1,7 @@
 package ua.university;
 
+import java.util.Arrays;
+
 /**
  * BasicOperators class contains a set of static methods
  * for practicing Java operators, loops, arrays, and branching.
@@ -15,7 +17,8 @@ public class BasicOperators {
      * @return double array where [0] is the sum and [1] is the average
      */
     public static double[] sumAndAverage(int a, int b, int c) {
-        return null;
+        double sum = (double) a + b + c; // приводимо до double, щоб мати точне ділення й уникнути переповнення int
+        return new double[]{sum, sum / 3.0};
     }
 
     /**
@@ -27,7 +30,7 @@ public class BasicOperators {
      * @return the largest of the three values
      */
     public static int maxOfThree(int a, int b, int c) {
-        return 0;
+        return Math.max(a, Math.max(b, c)); // порівнюємо a з більшим із пари (b, c)
     }
 
     /**
@@ -48,7 +51,16 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code score} is less than 0 or greater than 100
      */
     public static char gradeFromScore(int score) {
-        return '0';
+        if (score < 0 || score > 100) {
+            throw new IllegalArgumentException("Score must be between 0 and 100");
+        }
+        // перевіряємо межі оцінок від найвищої до найнижчої
+        if (score >= 90) return 'A';
+        if (score >= 80) return 'B';
+        if (score >= 70) return 'C';
+        if (score >= 60) return 'D';
+        if (score >= 50) return 'E';
+        return 'F';
     }
 
     /**
@@ -64,7 +76,12 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code day} is less than 1 or greater than 7
      */
     public static String dayOfWeek(int day) {
-        return null;
+        if (day < 1 || day > 7) {
+            throw new IllegalArgumentException("Day must be between 1 and 7");
+        }
+        // зберігаємо назви днів у масиві та беремо потрібний за індексом day - 1
+        String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+        return days[day - 1];
     }
 
     /**
@@ -75,7 +92,12 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is negative
      */
     public static int[] countdown(int n) {
-        return null;
+        if (n < 0) throw new IllegalArgumentException("n must not be negative");
+        int[] result = new int[n]; // n == 0 створиться порожній масив
+        for (int i = 0; i < n; i++) {
+            result[i] = n - i; // заповнюємо числами від n до 1
+        }
+        return result;
     }
 
     /**
@@ -86,7 +108,12 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is negative
      */
     public static long factorial(int n) {
-        return 0;
+        if (n < 0) throw new IllegalArgumentException("n must not be negative");
+        long result = 1; // для 0 та 1 одразу повернеться 1
+        for (int i = 2; i <= n; i++) {
+            result *= i; // послідовно перемножуємо числа від 2 до n
+        }
+        return result;
     }
 
     /**
@@ -98,7 +125,12 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code arr} is null
      */
     public static int[] reverseArray(int[] arr) {
-        return null;
+        if (arr == null) throw new IllegalArgumentException("Array must not be null");
+        int[] reversed = new int[arr.length]; // створюємо новий масив, не змінюючи початковий
+        for (int i = 0; i < arr.length; i++) {
+            reversed[i] = arr[arr.length - 1 - i]; // копіюємо елементи з кінця на початок
+        }
+        return reversed;
     }
 
     /**
@@ -109,7 +141,15 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code matrix} is null
      */
     public static int sumMatrix(int[][] matrix) {
-        return 0;
+        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
+        int sum = 0;
+        for (int[] row : matrix) { // перебираємо рядки матриці
+            if (row == null) throw new IllegalArgumentException("Matrix row must not be null");
+            for (int val : row) {  // додаємо кожен елемент рядка до загальної суми
+                sum += val;
+            }
+        }
+        return sum;
     }
 
     /**
@@ -123,7 +163,13 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code s} is null
      */
     public static boolean isPalindrome(String s) {
-        return false;
+        if (s == null) throw new IllegalArgumentException("String must not be null");
+        int n = s.length();
+        for (int i = 0; i < n / 2; i++) {
+            // порівнюємо симетричні символи з початку та з кінця рядка
+            if (s.charAt(i) != s.charAt(n - 1 - i)) return false;
+        }
+        return true;
     }
 
     /**
@@ -134,7 +180,15 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code arr} is null or empty
      */
     public static int[] findMinMax(int[] arr) {
-        return null;
+        if (arr == null || arr.length == 0) {
+            throw new IllegalArgumentException("Array must not be null or empty");
+        }
+        int min = arr[0], max = arr[0]; // беремо перший елемент за початкові мінімум і максимум
+        for (int val : arr) {
+            if (val < min) min = val;
+            if (val > max) max = val;
+        }
+        return new int[]{min, max};
     }
 
     /**
@@ -147,7 +201,14 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is less than 1
      */
     public static int[][] multiplicationTable(int n) {
-        return null;
+        if (n < 1) throw new IllegalArgumentException("Size must be at least 1");
+        int[][] table = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                table[i][j] = (i + 1) * (j + 1); // індекси йдуть з 0, тому додаємо 1
+            }
+        }
+        return table;
     }
 
     /**
@@ -158,7 +219,12 @@ public class BasicOperators {
      *         an empty array if {@code n} is less than 2
      */
     public static int[] evenNumbersUpToN(int n) {
-        return null;
+        if (n < 2) return new int[0]; // якщо n < 2, парних чисел від 2 немає
+        int[] evens = new int[n / 2]; // кількість парних чисел від 2 до n рівна n / 2
+        for (int i = 0; i < evens.length; i++) {
+            evens[i] = (i + 1) * 2;   // 2, 4, 6, ...
+        }
+        return evens;
     }
 
     /**
@@ -169,7 +235,12 @@ public class BasicOperators {
      *         {@code false} for any {@code n} less than 2
      */
     public static boolean isPrime(int n) {
-        return false;
+        if (n < 2) return false; // числа менші за 2 не є простими
+        // щукаємо дільники лише до квадратного кореня з n
+        for (int i = 2; (long) i * i <= n; i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
     }
 
     /**
@@ -183,7 +254,13 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code s} is null
      */
     public static int countVowels(String s) {
-        return 0;
+        if (s == null) throw new IllegalArgumentException("String must not be null");
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            // кщо символ знайдено серед латинських голосних (indexOf >= 0) збільшуємо лічильник
+            if ("aeiouAEIOU".indexOf(s.charAt(i)) >= 0) count++;
+        }
+        return count;
     }
 
     /**
@@ -195,7 +272,14 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is negative
      */
     public static int[] fibonacci(int n) {
-        return null;
+        if (n < 0) throw new IllegalArgumentException("n must not be negative");
+        int[] fib = new int[n];
+        if (n > 0) fib[0] = 0; // перше число Фібоначчі
+        if (n > 1) fib[1] = 1; // друге число Фібоначчі
+        for (int i = 2; i < n; i++) {
+            fib[i] = fib[i - 1] + fib[i - 2]; // кожне наступне рівне сумі двох попередніх
+        }
+        return fib;
     }
 
     /**
@@ -207,7 +291,20 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code matrix} is null
      */
     public static int[][] transpose(int[][] matrix) {
-        return null;
+        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
+        if (matrix.length == 0) return new int[0][0]; // порожня матриця залишається порожньою
+        if (matrix[0] == null) throw new IllegalArgumentException("Matrix row must not be null");
+        int rows = matrix.length, cols = matrix[0].length;
+        int[][] result = new int[cols][rows]; // міняємо розмірності рядків і стовпців місцями
+        for (int i = 0; i < rows; i++) {
+            if (matrix[i] == null || matrix[i].length != cols) {
+                throw new IllegalArgumentException("Matrix must be rectangular and contain no null rows");
+            }
+            for (int j = 0; j < cols; j++) {
+                result[j][i] = matrix[i][j]; // переставляємо елемент з [i][j] у [j][i]
+            }
+        }
+        return result;
     }
 
     /**
@@ -219,6 +316,9 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code arr} is null
      */
     public static int[] sortArray(int[] arr) {
-        return null;
+        if (arr == null) throw new IllegalArgumentException("Array must not be null");
+        int[] copy = Arrays.copyOf(arr, arr.length); // копіюємо масив, щоб не змінювати оригінал
+        Arrays.sort(copy);                           // сортуємо копію за зростанням
+        return copy;
     }
 }
